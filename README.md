@@ -1,8 +1,8 @@
-# Enterprise Metric Management System
+# Enterprise KPI Management System
 
 A comprehensive system for managing and monitoring enterprise Key Performance Indicators (KPIs) with automated data collection and executive-level reporting capabilities.
 
-## 🏗️ System Architecture
+## Architecture
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -18,9 +18,9 @@ A comprehensive system for managing and monitoring enterprise Key Performance In
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
 
-## 📋 Features
+## Features
 
-### ✅ Core Functionality
+### Core Functionality
 - **Metric Definition Management**: Create, edit, and version control metric definitions
 - **Dual Metric Types**: Support for both Ratio (numerator/denominator) and Value metrics
 - **Flexible Periods**: Day, Week, Month, Quarter, Year aggregation support
@@ -29,18 +29,17 @@ A comprehensive system for managing and monitoring enterprise Key Performance In
 - **Historical Tracking**: Maintain up to 10 recent values per metric
 - **Soft Delete**: Mark metrics as deleted while preserving data integrity
 
-### 🎯 Enterprise Features
+### Enterprise Features
 - **Version Control**: Track changes to metric definitions over time
 - **Active/Inactive States**: Enable/disable metric calculations
 - **Multi-Datasource Support**: Currently supports Snowflake (extensible)
 - **REST API**: Full API for integration with BI tools
 - **Responsive UI**: Modern, mobile-friendly interface
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Docker and Docker Compose installed
-- Git (for cloning the repository)
 
 ### Installation Steps
 
@@ -84,7 +83,7 @@ docker-compose down -v
 docker system prune -f
 ```
 
-## 📊 Usage Guide
+## Usage Guide
 
 ### Creating a New Metric
 
@@ -135,7 +134,7 @@ WHERE order_status = 'completed'
 GROUP BY DATE_TRUNC('month', order_date)
 ```
 
-## 🔧 API Reference
+## API Reference
 
 ### Endpoints
 
@@ -176,7 +175,7 @@ curl -X POST http://localhost:5000/api/metrics/1/execute
 curl http://localhost:5000/api/metrics/1/values
 ```
 
-## 🗄️ Database Schema
+## Database Schema
 
 ### Metric Definitions Table
 ```sql
@@ -212,7 +211,7 @@ CREATE TABLE metric_values (
 );
 ```
 
-## 🛠️ Development Setup
+## Development Setup
 
 ### Local Development (without Docker)
 
@@ -258,7 +257,7 @@ def execute_metric_calculation(metric_id, calculation, datasource):
         raise ValueError(f"Unsupported datasource: {datasource}")
 ```
 
-## 📈 Production Considerations
+## Production Considerations
 
 ### Security
 - Change default database password
@@ -298,7 +297,7 @@ secrets:
     external: true
 ```
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -337,7 +336,7 @@ kill -9 <PID>
 - Nginx logs: Inside nginx container at `/var/log/nginx/`
 - PostgreSQL logs: Inside database container
 
-## 📝 Configuration Options
+## Configuration Options
 
 ### Environment Variables
 | Variable | Default | Description |
@@ -349,7 +348,7 @@ kill -9 <PID>
 | `DB_PORT` | 5432 | Database port |
 | `FLASK_ENV` | production | Flask environment |
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -357,18 +356,18 @@ kill -9 <PID>
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## Support
 
 For issues and questions:
 1. Check the troubleshooting section above
 2. Search existing issues in the repository
 3. Create a new issue with detailed information about your problem
 
-## 🔄 Version History
+## Version History
 
 - **v1.0.0** - Initial release with core functionality
   - Metric definition management
