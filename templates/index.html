@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Metric Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .controls-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dropdown-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .dropdown-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .metric-details {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .metric-details h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input, textarea {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .metric-values {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .metric-values h3 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+        }
+
+        .values-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .values-table th,
+        .values-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .values-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .values-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .controls-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Enterprise Metrics</h1>
+            <p>Manage and monitor your key performance indicators</p>
+        </div>
+
+        <div class="main-content">
+            <div class="controls-section">
+                <div class="dropdown-group">
+                    <label for="metricSelect">Select Metric:</label>
+                    <select id="metricSelect">
+                        <option value="">Choose a metric...</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="editBtn" class="btn-secondary" disabled>
+                        ✏️ Edit
+                    </button>
+                    <button id="createBtn" class="btn-primary">
+                        ➕ Create New
+                    </button>
+                    <button id="executeBtn" class="btn-success" disabled>
+                        ▶️ Execute
+                    </button>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="includeDeleted">
+                    <label for="includeDeleted">Include Deleted</label>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error hidden"></div>
+            <div id="successMessage" class="success hidden"></div>
+
+            <div id="metricDetails" class="metric-details hidden">
+                <h2 id="detailsTitle">Metric Details</h2>
+                <form id="metricForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="metricName">Metric Name *</label>
+                            <input type="text" id="metricName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="metricType">Type *</label>
+                            <select id="metricType" required>
+                                <option value="">Select type...</option>
+                                <option value="Ratio">Ratio</option>
+                                <option value="Value">Value</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="period">Period *</label>
+                            <select id="period" required>
+                                <option value="">Select period...</option>
+                                <option value="Day">Day</option>
+                                <option value="Week">Week</option>
+                                <option value="Month">Month</option>
+                                <option value="Quarter">Quarter</option>
+                                <option value="Year">Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="datasource">Datasource *</label>
+                            <input type="text" id="datasource" placeholder="e.g., Snowflake" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="metricDefinition">Definition</label>
+                            <textarea id="metricDefinition" placeholder="Describe what this metric measures..."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="calculation">Query *</label>
+                            <textarea id="calculation" placeholder="SQL query to calculate this metric..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="active" checked>
+                                <label for="active">Active</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary">💾 Save</button>
+                        <button type="button" id="cancelBtn" class="btn-secondary">❌ Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="metricValues" class="metric-values hidden">
+                <h3>📊 Last 10 Values</h3>
+                <div id="valuesContent">
+                    <div class="loading">Loading values...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMetric = null;
+        let isEditing = false;
+        let isCreating = false;
+
+        // API base URL
+        const API_BASE = window.location.origin + '/api';
+
+        // DOM elements
+        const metricSelect = document.getElementById('metricSelect');
+        const editBtn = document.getElementById('editBtn');
+        const createBtn = document.getElementById('createBtn');
+        const executeBtn = document.getElementById('executeBtn');
+        const includeDeleted = document.getElementById('includeDeleted');
+        const metricDetails = document.getElementById('metricDetails');
+        const metricValues = document.getElementById('metricValues');
+        const metricForm = document.getElementById('metricForm');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Initialize the application
+        async function init() {
+            await loadMetrics();
+            setupEventListeners();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            metricSelect.addEventListener('change', handleMetricSelection);
+            editBtn.addEventListener('click', handleEdit);
+            createBtn.addEventListener('click', handleCreate);
+            executeBtn.addEventListener('click', handleExecute);
+            includeDeleted.addEventListener('change', loadMetrics);
+            metricForm.addEventListener('submit', handleSave);
+            cancelBtn.addEventListener('click', handleCancel);
+        }
+
+        // Load metrics from API
+        async function loadMetrics() {
+            try {
+                const includeDeletedParam = includeDeleted.checked ? '?include_deleted=true' : '';
+                const response = await fetch(`${API_BASE}/metrics${includeDeletedParam}`);
+                const metrics = await response.json();
+
+                metricSelect.innerHTML = '<option value="">Choose a metric...</option>';
+                metrics.forEach(metric => {
+                    const option = document.createElement('option');
+                    option.value = metric.metric_id;
+                    option.textContent = `${metric.metric_name}${metric.deleted ? ' (Deleted)' : ''}`;
